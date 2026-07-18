@@ -1,0 +1,45 @@
+[package]
+name = "order_book_engine"
+version = "0.1.0"
+edition = "2021"
+description = "L3 order book reconstruction engine"
+
+[[bin]]
+name = "obre"
+path = "src/bin/obre.rs"
+
+[[bench]]
+name = "engine"
+harness = false
+
+[features]
+# Enables the counting global allocator used by `obre bench` for the
+# memory-per-book measurement (§13 of docs/ARCHITECTURE.md). Off by default:
+# a global allocator wrapper is unconditional process-wide overhead that
+# only the benchmark harness needs.
+memprof = []
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+clap = { version = "4", features = ["derive"] }
+# Used by the production `obre verify` command to print a SHA-256 digest of
+# the canonical replay output (§10) — not test-only, hence a normal
+# dependency rather than a dev-dependency.
+sha2 = "0.10"
+
+[dev-dependencies]
+criterion = "0.5"
+proptest = "1"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+
+[profile.bench]
+lto = "fat"
+codegen-units = 1
+# NOTE: `panic = "abort"` is deliberately not set here — stable Cargo ignores
+# (and warns on) a `panic` override for the `bench`/`test` profiles, since
+# the harness they link against requires unwinding. This is a documented
+# deviation from the literal ADR text in docs/ARCHITECTURE.md §16.

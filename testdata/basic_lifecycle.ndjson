@@ -1,0 +1,6 @@
+{"seq":1,"ts":1721300000000000000,"type":"ADD","order_id":1001,"side":"B","price":100000,"qty":500}
+{"seq":2,"ts":1721300000000000001,"type":"ADD","order_id":1002,"side":"S","price":100100,"qty":300}
+{"seq":3,"ts":1721300000000000002,"type":"MODIFY","order_id":1001,"price":100000,"qty":200}
+{"seq":4,"ts":1721300000000000003,"type":"TRADE","order_id":1001,"qty":100}
+{"seq":5,"ts":1721300000000000004,"type":"TRADE","order_id":1001,"qty":100}
+{"seq":6,"ts":1721300000000000005,"type":"CANCEL","order_id":1002}

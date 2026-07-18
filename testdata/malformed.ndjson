@@ -1,0 +1,2 @@
+{"seq":1,"ts":0,"type":"ADD","order_id":1,"side":"B","price":100,"qty":10}
+this line is not valid json at all
